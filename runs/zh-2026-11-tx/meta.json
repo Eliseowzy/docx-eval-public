@@ -1,0 +1,19 @@
+{
+ "name": "zh-2026-11-tx",
+ "created": "2026-11-28T00:50:41",
+ "engineInfo": {
+  "engine": "tencent",
+  "checkout": "editor_sdk",
+  "version": "Editor SDK Server\nVersion: 0.0.0.533\nChannel: common\nCommit: 8a1f166ceb175c16f53fa8f70dabca42b3925443\nBuild Time: 2026-10-19T10:38:05Z",
+  "sha256_16": "d29a67b869431652",
+  "appVersion": "5.9.3",
+  "branch": "",
+  "dirty": false
+ },
+ "word": "16.114.26110224",
+ "select": [
+  "layout/corpus/zh-2026-11"
+ ],
+ "note": "",
+ "wordFontSubstitutions": true
+}

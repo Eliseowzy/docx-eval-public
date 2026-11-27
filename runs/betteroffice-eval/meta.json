@@ -1,0 +1,14 @@
+{
+ "name": "betteroffice-eval",
+ "created": "2026-11-28T00:07:13",
+ "engineInfo": {
+  "engine": "betteroffice",
+  "checkout": "betteroffice",
+  "commit": "1c5695440eeb99676e8ee37a25987d5fa5b34e6a",
+  "dirty": true
+ },
+ "word": "16.114.26110224",
+ "select": [],
+ "note": "",
+ "wordFontSubstitutions": true
+}

@@ -1,0 +1,100 @@
+{
+ "totals": {
+  "cases": 2,
+  "errors": 0,
+  "scored": 2,
+  "pageParity": 0.0,
+  "lineParity": 0.0278,
+  "localParity": 0.6499,
+  "defects": 897,
+  "invariantViolations": 0,
+  "casesWithViolations": 0
+ },
+ "groups": {
+  "layout/corpus/zh-2026-11": {
+   "cases": 2,
+   "errors": 0,
+   "scored": 2,
+   "pageParity": 0.0,
+   "lineParity": 0.0278,
+   "localParity": 0.6499,
+   "defects": 897,
+   "invariantViolations": 0,
+   "casesWithViolations": 0
+  }
+ },
+ "cases": [
+  {
+   "case": "layout/corpus/zh-2026-11/gov-table/072-2025111109293887610.docx",
+   "sha": "7dd25f57ed98641bf59167fb126185928ac5d2a1326d5c105246829319a4a4d0",
+   "group": "layout/corpus/zh-2026-11",
+   "enginePages": 154,
+   "invariants": {
+    "violations": 0,
+    "first": []
+   },
+   "pages": {
+    "word": 158,
+    "engine": 154
+   },
+   "pageParity": false,
+   "lineParity": 0.0073,
+   "localParity": 0.3554,
+   "defects": 503,
+   "firstDefect": {
+    "kind": "break",
+    "page": 1,
+    "y": 166.56,
+    "text": "投保人名称：昌图县新兴玉米种植公示时间：2025年11月10",
+    "wordLines": 9,
+    "engineLines": 7
+   },
+   "category": "line-break+font-fallback",
+   "first": {
+    "kind": "break",
+    "page": 1,
+    "text": "投保人名称：昌图县新兴玉米种植公示时间：2025年11月10",
+    "dy": null
+   },
+   "fontFallbacks": {
+    "宋体|1|0": "宋体|0|0"
+   }
+  },
+  {
+   "case": "layout/corpus/zh-2026-11/gov-table/073-2025111109293813035.docx",
+   "sha": "154e4437b984d991aad79da8235deeb3ee834d297eee4d1ff83b834010b695ef",
+   "group": "layout/corpus/zh-2026-11",
+   "enginePages": 176,
+   "invariants": {
+    "violations": 0,
+    "first": []
+   },
+   "pages": {
+    "word": 177,
+    "engine": 176
+   },
+   "pageParity": false,
+   "lineParity": 0.0483,
+   "localParity": 0.9444,
+   "defects": 394,
+   "firstDefect": {
+    "kind": "break",
+    "page": 1,
+    "y": 137.76,
+    "text": "投保人名称：昌图县广聚丰农业种植专业合作公示时间：2025年",
+    "wordLines": 2,
+    "engineLines": 2
+   },
+   "category": "line-break+font-fallback",
+   "first": {
+    "kind": "break",
+    "page": 1,
+    "text": "投保人名称：昌图县广聚丰农业种植专业合作公示时间：2025年",
+    "dy": null
+   },
+   "fontFallbacks": {
+    "宋体|1|0": "宋体|0|0"
+   }
+  }
+ ]
+}

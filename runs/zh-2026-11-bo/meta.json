@@ -1,0 +1,16 @@
+{
+ "name": "zh-2026-11-bo",
+ "created": "2026-11-28T00:07:13",
+ "engineInfo": {
+  "engine": "betteroffice",
+  "checkout": "betteroffice",
+  "commit": "1c5695440eeb99676e8ee37a25987d5fa5b34e6a",
+  "dirty": true
+ },
+ "word": "16.114.26110224",
+ "select": [
+  "layout/corpus/zh-2026-11"
+ ],
+ "note": "Merged zh-2026-11 subset from betteroffice-eval (118) + betteroffice-072-073 (2, -j 1)",
+ "wordFontSubstitutions": true
+}

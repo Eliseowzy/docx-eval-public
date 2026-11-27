@@ -1,0 +1,21 @@
+{
+ "name": "zh-2026-11-qw",
+ "created": "2026-11-28T00:53:21",
+ "engineInfo": {
+  "engine": "qwen",
+  "checkout": "qwoffice",
+  "version": "qwoffice 1.261112.708",
+  "sha256_16": "9f1408d1563a20f3",
+  "appVersion": "2.1.0",
+  "archiveSha256": "586c0fc957fcba20ea2b524463c600252ef954b06ccd869ad64a166ed5c6da1c",
+  "branch": "",
+  "dirty": false,
+  "mode": "continuous-flow (no pagination in the shipped SDK build)"
+ },
+ "word": "16.114.26110224",
+ "select": [
+  "layout/corpus/zh-2026-11"
+ ],
+ "note": "",
+ "wordFontSubstitutions": true
+}
