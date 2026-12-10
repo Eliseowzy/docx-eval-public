@@ -1,6 +1,6 @@
 {
  "origin": "docx-eval; base is section-geometry's shell package, bodies are generated",
- "license": "base/shell.docx and generated .docx: Apache-2.0 (the shell is a copy of a NimbleOffice fixture; generated variants inherit its license); generate.py, read.py and meta.json: CC0-1.0",
+ "license": "base/shell.docx and generated .docx: Apache-2.0 (the shell is a copy of a BetterOffice fixture; generated variants inherit its license); generate.py, read.py and meta.json: CC0-1.0",
  "redistributable": true,
  "tags": [
   "synthetic",

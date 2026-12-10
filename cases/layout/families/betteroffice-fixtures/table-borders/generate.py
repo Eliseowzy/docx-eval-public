@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[1] / "nimbleoffice-experiments/table_borders/generate.py"
+SOURCE = HERE.parents[1] / "betteroffice-experiments/table_borders/generate.py"
 experiment = runpy.run_path(str(SOURCE))
 for name, kw in experiment["cases"]():
     experiment["write"](Path(sys.argv[1]) if len(sys.argv) > 1 else HERE, name, **kw)

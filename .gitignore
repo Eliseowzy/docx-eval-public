@@ -14,5 +14,5 @@ __pycache__/
 /.claude/
 
 # internal evaluation reports (not for public release)
-reports/nimbleoffice-vs-workbuddy-vs-qwen-2026-11-14.md
+reports/betteroffice-vs-workbuddy-vs-qwen-2026-11-14.md
 reports/qwen-findings.md

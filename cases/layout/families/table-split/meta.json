@@ -1,5 +1,5 @@
 {
- "origin": "docx-eval; bases 01/02 are NimbleOffice (formerly BetterOffice) table fixtures (Apache-2.0; byte-identical to crates/docx-edit/tests/fixtures/table-split-bands/), the floattable-* bases are LibreOffice QA documents (MPL-2.0)",
+ "origin": "docx-eval; bases 01/02 are BetterOffice table fixtures (Apache-2.0; byte-identical to crates/docx-edit/tests/fixtures/table-split-bands/), the floattable-* bases are LibreOffice QA documents (MPL-2.0)",
  "license": "bases 01/02: Apache-2.0; floattable-*: MPL-2.0; generated variants inherit their base's license",
  "redistributable": true,
  "tags": [

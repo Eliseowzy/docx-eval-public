@@ -13,5 +13,5 @@ documented in `harness/edit.py`.
 ```
 
 To evaluate an agent, give it `input` plus `instruction` and score the saved document with
-`deval edit`. The input of both tasks is a NimbleOffice (formerly BetterOffice) table fixture, so the tasks travel
+`deval edit`. The input of both tasks is a BetterOffice table fixture, so the tasks travel
 with the dataset and need no external document.

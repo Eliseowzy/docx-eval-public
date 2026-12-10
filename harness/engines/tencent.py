@@ -5,7 +5,7 @@ The engine is a local HTTP server (JSON-RPC MCP + web renderer). `prepare(sdk)` 
 sure the server is up, then returns a runner that renders one .docx in headless
 Chrome (the real Tencent Docs web renderer, local_edit mode) and returns the
 engine's painted characters ({"pages": [{"chars": [...]}]}) with the same fields
-nimbleoffice emits: t (char), x, y (line-box top, pt), w (advance, pt), s (size, pt).
+betteroffice emits: t (char), x, y (line-box top, pt), w (advance, pt), s (size, pt).
 
 `sdk` is the path to the editor_sdk binary. The run's meta.json records the binary's
 version banner, commit hash and content hash, so every result names the exact engine.

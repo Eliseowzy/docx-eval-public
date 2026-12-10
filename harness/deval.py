@@ -3,7 +3,7 @@
 
     deval cases   [SELECT...]                       list cases and whether Word's oracle exists
     deval oracle  [SELECT...]                       export missing Word baselines (needs Word)
-    deval run NAME --engine nimbleoffice=REPO [SELECT...] [-j N] [--no-invariants]
+    deval run NAME --engine betteroffice=REPO [SELECT...] [-j N] [--no-invariants]
     deval rescore NAME                              recompute a run's scores from its saved engine output
     deval triage [NAME]                             rank first-defect categories by cases and parity lost
     deval diff BASE NEW                             per-case and per-group comparison of two runs
@@ -33,10 +33,9 @@ sys.path.insert(0, HERE)
 import cases as registry  # noqa: E402
 import compare  # noqa: E402
 import invariants  # noqa: E402
-from engines import nimbleoffice, qwen, tencent  # noqa: E402
+from engines import betteroffice, qwen, tencent  # noqa: E402
 
-# "betteroffice" is the fork's old name, kept so recorded commands still run.
-ENGINES = {"nimbleoffice": nimbleoffice, "betteroffice": nimbleoffice, "tencent": tencent, "qwen": qwen}
+ENGINES = {"betteroffice": betteroffice, "tencent": tencent, "qwen": qwen}
 
 ROOT = registry.ROOT
 RUNS = os.path.join(ROOT, "runs")
@@ -186,7 +185,7 @@ def cmd_run(args):
     kind, _, repo = args.engine.partition("=")
     module = ENGINES.get(kind)
     if module is None or not repo:
-        sys.exit(f"--engine {'/'.join(ENGINES)}=PATH (nimbleoffice: engine checkout; tencent: editor_sdk binary; qwen: unpacked qwoffice app)")
+        sys.exit(f"--engine {'/'.join(ENGINES)}=PATH (betteroffice: engine checkout; tencent: editor_sdk binary; qwen: unpacked qwoffice app)")
     repo = os.path.abspath(os.path.expanduser(repo))
     run_dir = os.path.join(RUNS, args.name)
     case_dir = os.path.join(run_dir, "cases")

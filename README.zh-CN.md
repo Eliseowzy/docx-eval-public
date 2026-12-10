@@ -39,11 +39,11 @@ work/                              草稿区，已忽略；不要用 /tmp
 ./deval edit table-cell-text output.docx
 ```
 
-评测一个排版引擎（以 NimbleOffice 为例，任何适配器均可）：
+评测一个排版引擎（以 BetterOffice 为例，任何适配器均可）：
 
 ```bash
-git -C path/to/nimbleoffice worktree add --detach "$PWD/work/engines/nimbleoffice" <提交>
-./deval run my-baseline --engine nimbleoffice=work/engines/nimbleoffice -j 6
+git -C path/to/betteroffice worktree add --detach "$PWD/work/engines/betteroffice" <提交>
+./deval run my-baseline --engine betteroffice=work/engines/betteroffice -j 6
 ./deval diff public-baseline my-baseline   # 逐用例、按组对比；有退步时退出码为 1
 ```
 
@@ -65,23 +65,23 @@ git -C path/to/nimbleoffice worktree add --detach "$PWD/work/engines/nimbleoffic
 
 ## 引擎适配器
 
-适配器是一个提供 `prepare(target)` 和 `describe(target)` 的 Python 模块。字符格式、不变量检查所用的可选显示列表，以及各适配器依赖的本机应用版本，见 [harness/engines/README.md](harness/engines/README.md)。参考实现是 `harness/engines/nimbleoffice.py`。`tencent.py`（WorkBuddy 内的腾讯文档编辑器 SDK）和 `qwen.py`（千问办公 QwenWork 内的 qwoffice）只驱动本机已安装的 SDK；本仓库不包含任何腾讯或千问的代码与二进制。要接入新引擎，在 `harness/engines/` 下编写模块并注册到 `harness/deval.py` 的 `ENGINES` 即可。
+适配器是一个提供 `prepare(target)` 和 `describe(target)` 的 Python 模块。字符格式、不变量检查所用的可选显示列表，以及各适配器依赖的本机应用版本，见 [harness/engines/README.md](harness/engines/README.md)。参考实现是 `harness/engines/betteroffice.py`。`tencent.py`（WorkBuddy 内的腾讯文档编辑器 SDK）和 `qwen.py`（千问办公 QwenWork 内的 qwoffice）只驱动本机已安装的 SDK；本仓库不包含任何腾讯或千问的代码与二进制。要接入新引擎，在 `harness/engines/` 下编写模块并注册到 `harness/deval.py` 的 `ENGINES` 即可。
 
 ## 留出集（Holdout）评测
 
-[`PROTOCOL.md`](PROTOCOL.md) 预登记了 **zh-2026-11** 留出集：在评测协议封存之后，从公开网站下载的 120 篇真实中文文档，以 Word 为基准。完整三方对比报告见 [reports/nimbleoffice-vs-workbuddy-vs-qwen-zh-2026-11.md](reports/nimbleoffice-vs-workbuddy-vs-qwen-zh-2026-11.md)。
+[`PROTOCOL.md`](PROTOCOL.md) 预登记了 **zh-2026-11** 留出集：在评测协议封存之后，从公开网站下载的 120 篇真实中文文档，以 Word 为基准。完整三方对比报告见 [reports/betteroffice-vs-workbuddy-vs-qwen-zh-2026-11.md](reports/betteroffice-vs-workbuddy-vs-qwen-zh-2026-11.md)。
 
 在同一批 120 篇文档上（崩溃/超时记 0 分，不剔除任何文档）的稳健结论：
 
-- **换行结构，按篇平均**（与 Word 行文本序列对齐的行比例，不计跨页与纵向偏移，由 `harness/flow_score.py` 计算）：**NimbleOffice 79.6% vs WorkBuddy 72.1%**，领先 **+7.5pp**（配对 bootstrap 95% CI [+3.9, +11.3]）；
+- **换行结构，按篇平均**（与 Word 行文本序列对齐的行比例，不计跨页与纵向偏移，由 `harness/flow_score.py` 计算）：**BetterOffice 79.6% vs WorkBuddy 72.1%**，领先 **+7.5pp**（配对 bootstrap 95% CI [+3.9, +11.3]）；
 - **分页**（总页数与 Word 一致，在 WorkBuddy 有输出的 118 篇上配对）：**66.9% vs 49.2%**，领先 **+17.8pp**（95% CI [+8.5, +27.1]）；
 - **千问办公**按篇平均为 **50.8%**，排最后；其随客户端发布的本机 SDK 不分页，因此页数类指标对它不可比。
 
-*（注：评测基于 NimbleOffice 提交 `65549f0e`。）*
+*（注：评测基于 BetterOffice 提交 `65549f0e`。）*
 
 报告包含完整表格、置信区间和分类明细。短板与局限性也是评测结果的一部分，在此直接列出：
 
-- **字形裁切**：NimbleOffice 在 **8 篇文档中出现 88 处字形部分裁切**（另两家为 0）。打印或导出时肉眼可见，但换行结构指标不会惩罚这类问题。
+- **字形裁切**：BetterOffice 在 **8 篇文档中出现 88 处字形部分裁切**（另两家为 0）。打印或导出时肉眼可见，但换行结构指标不会惩罚这类问题。
 - **开发集与留出集的落差**：同一提交在 848 篇开发集上 `lineParity` 为 73.4%、`pageParity` 为 96.4%，但在这批留出集上只有 30.0% / 65.8%。开发集分数不能直接外推到真实的中文公文、表格和学位论文。
 - **协议的“按行加权”头条指标不稳健**：两篇分别有 6,432 行和 7,537 行的超长文档占了全部 Word 行数的 31.7%。WorkBuddy 在 8 并发下这两篇均超时；单独串行重跑并代入结果后，按行加权的差值变为 +13.0pp，95% CI [−9.5, +37.2]，统计上不显著。可靠的结论是**按篇平均（+7.5pp）**和**分页（+17.8pp）**；引用按行加权的头条数字时，必须同时说明这一前提。
 
@@ -93,6 +93,6 @@ git -C path/to/nimbleoffice worktree add --detach "$PWD/work/engines/nimbleoffic
 
 ## 数据与许可
 
-代码采用 Apache-2.0（`LICENSE`）。数据按来源分别授权：LibreOffice QA 文档为 MPL-2.0，NimbleOffice 测试夹具（fixtures）为 Apache-2.0，本项目生成的文档为 CC0-1.0（以 NimbleOffice 夹具为底稿生成的文档沿用 Apache-2.0）；`cases/layout/corpus/zh-2026-11/` 中的公开中文文档仅按该目录 `NOTICE.md` 的条款用于排版评测，版权仍归原作者和发布机构所有。详见 [DATA-LICENSES.md](DATA-LICENSES.md) 和 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)；含第三方数据的目录均附有 `NOTICE.md`，本项目生成的规则族在 `meta.json` 中声明许可。除 `cases/layout/corpus/zh-2026-11/` 外，其余数据均采用开放许可，可自由再分发。zh-2026-11 中的文档**不适用** Apache-2.0 或任何开放许可，本项目不授予排版评测以外的任何权利；权利人要求时将予以移除。
+代码采用 Apache-2.0（`LICENSE`）。数据按来源分别授权：LibreOffice QA 文档为 MPL-2.0，BetterOffice 测试夹具（fixtures）为 Apache-2.0，本项目生成的文档为 CC0-1.0（以 BetterOffice 夹具为底稿生成的文档沿用 Apache-2.0）；`cases/layout/corpus/zh-2026-11/` 中的公开中文文档仅按该目录 `NOTICE.md` 的条款用于排版评测，版权仍归原作者和发布机构所有。详见 [DATA-LICENSES.md](DATA-LICENSES.md) 和 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)；含第三方数据的目录均附有 `NOTICE.md`，本项目生成的规则族在 `meta.json` 中声明许可。除 `cases/layout/corpus/zh-2026-11/` 外，其余数据均采用开放许可，可自由再分发。zh-2026-11 中的文档**不适用** Apache-2.0 或任何开放许可，本项目不授予排版评测以外的任何权利；权利人要求时将予以移除。
 
-仓库自带一份基于初始用例集的公开基线 `runs/public-baseline`（NimbleOffice 提交 `65549f0e`；Word 16.114）。如需在本机重新生成或扩展，见 `runs/README.md`。
+仓库自带一份基于初始用例集的公开基线 `runs/public-baseline`（BetterOffice 提交 `65549f0e`；Word 16.114）。如需在本机重新生成或扩展，见 `runs/README.md`。

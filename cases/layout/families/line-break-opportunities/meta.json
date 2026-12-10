@@ -1,6 +1,6 @@
 {
  "origin": "docx-eval",
- "license": "base/shell.docx and generated .docx: Apache-2.0 (the shell is a copy of a NimbleOffice fixture; generated variants inherit its license); generate.py, read.py and meta.json: CC0-1.0",
+ "license": "base/shell.docx and generated .docx: Apache-2.0 (the shell is a copy of a BetterOffice fixture; generated variants inherit its license); generate.py, read.py and meta.json: CC0-1.0",
  "redistributable": true,
  "tags": [
   "synthetic",
@@ -15,7 +15,7 @@
   "no break after / ? ! } | or a bare U+00AD when a letter follows (UAX-14 allows these): the whole token moves",
   "no break after , . : ; ) ] % & + = _ ~ * @ # ' ’ \" U+2011 U+00A0 either"
  ],
- "engine": "ooxml-text word_break_opportunities (NimbleOffice fork)",
+ "engine": "ooxml-text word_break_opportunities (BetterOffice)",
  "knownDifferences": {
   "U+00AD": "Word keeps a bare U+00AD unbroken; the engine carries w:softHyphen as U+00AD and must break there, so it keeps the break"
  }

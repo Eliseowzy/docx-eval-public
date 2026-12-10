@@ -1,6 +1,6 @@
 # 中文留出测试集协议（zh-2026-11 批次）
 
-**目标**：在 NimbleOffice 开发时从没见过的中文真实文档上，以 Word 为基准，比较 NimbleOffice、
+**目标**：在 BetterOffice 开发时从没见过的中文真实文档上，以 Word 为基准，比较 BetterOffice、
 WorkBuddy、千问办公三家的**排版保真度**。报告标题限定为"排版保真度"，不写"docx 能力"。
 
 本文件在下载任何文档之前写定并提交（第一次提交），构成预登记。所有取样、剔除、分析规则
@@ -38,7 +38,7 @@ WorkBuddy、千问办公三家的**排版保真度**。报告标题限定为"排
 3. **机械剔除**：只按下面这些条件剔除，每篇都记录理由（`work/holdout-raw/rejections.jsonl`，
    同样随封存提交）：
    - 文件不是 docx，或者已损坏；
-   - 与现有 corpus 或 NimbleOffice 仓库里的 fixtures 内容哈希相同，或正文相似度 > 0.9；
+   - 与现有 corpus 或 BetterOffice 仓库里的 fixtures 内容哈希相同，或正文相似度 > 0.9；
    - 同一模板的换皮版本，只保留排名最高的一份；
    - Word 打不开或导不出 PDF；
    - Word 侧不足 15 行。
@@ -75,7 +75,7 @@ WorkBuddy、千问办公三家的**排版保真度**。报告标题限定为"排
   - 第一次只提交 `PROTOCOL.md`（本文件）和 harness 隔离改动，证明规则定在数据之前；
   - 第二次提交文档、候选清单、剔除记录和 Word 基准，这次提交就是封存点。
 - **引擎版本**：
-  - NimbleOffice 用封存点之前最新的 baseline 提交，前提是它在开发集上 0 退步；
+  - BetterOffice 用封存点之前最新的 baseline 提交，前提是它在开发集上 0 退步；
   - WorkBuddy 和千问用解封当天本机安装的版本，记录 sha256。
 - **一次性使用**：只解封、跑一次、出报告。之后用 `git mv` 把这批文档并入 `corpus/`，
   下次报告换一批新的。

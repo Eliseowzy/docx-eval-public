@@ -4,7 +4,7 @@ inside QwenWorkCN.app.
 The engine is a Node SDK (resources/sdk/index.cjs) that boots a per-document worker with a
 local HTTP server; its editor page is the real qwoffice renderer (ProseMirror + HarfBuzz
 WASM). We open a .docx, load the editor in headless Chrome and return the painted
-characters with the same fields nimbleoffice/tencent emit:
+characters with the same fields betteroffice/tencent emit:
 t (char), x, y, w (advance, pt), s (size, pt).
 
 MEASURED IN CONTINUOUS-FLOW MODE: the SDK build ships no pagination, so the editor

@@ -36,7 +36,7 @@ run(docx_path, fonts_json_path, display_path=None, timeout=120) -> {
   and partial clipping on it. This is optional. Every adapter has a 120s per-document
   cap; a timeout is scored as 0 and the document stays in the case set.
 
-`nimbleoffice.py` is the reference implementation. A new adapter needs no changes to
+`betteroffice.py` is the reference implementation. A new adapter needs no changes to
 `deval.py` beyond adding it to `ENGINES`.
 
 ## Adapters and the local apps they drive
@@ -45,20 +45,18 @@ These adapters are only measurement code. They drive an engine that is already i
 on the machine; this repository contains no Tencent or Qwen code, binaries or fonts. The
 app/SDK paths below are the defaults the adapters were measured with.
 
-### NimbleOffice (formerly BetterOffice)
+### BetterOffice
 
 ```bash
-git -C path/to/nimbleoffice worktree add --detach "$PWD/work/engines/<name>" <commit>
-./deval run <name> --engine nimbleoffice=work/engines/<name> -j 6
+git -C path/to/betteroffice worktree add --detach "$PWD/work/engines/<name>" <commit>
+./deval run <name> --engine betteroffice=work/engines/<name> -j 6
 ```
 
-Needs a checkout of the NimbleOffice fork with `crates/docx-edit` and the
+Needs a checkout of BetterOffice with `crates/docx-edit` and the
 `layout_chars` example, plus a Rust toolchain (`cargo`). The adapter reads the package
-name from `crates/docx-edit/Cargo.toml`, so it builds both the old
-`betteroffice-docx-edit` and the new `nimbleoffice-docx-edit` crate. `betteroffice=` is
-accepted as an alias for commands recorded before the rename.
+name from `crates/docx-edit/Cargo.toml` (e.g. `betteroffice-docx-edit`).
 
-The recorded runs used NimbleOffice commit `65549f0e`.
+The recorded runs used BetterOffice commit `65549f0e`.
 
 ### Tencent Docs via WorkBuddy
 

@@ -1,7 +1,6 @@
-"""NimbleOffice (formerly BetterOffice) engine adapter: lays a case out with a checkout of the fork.
+"""BetterOffice engine adapter: lays a case out with a BetterOffice checkout.
 
-The fork was renamed; the crate is `nimbleoffice-docx-edit` on new commits and
-`betteroffice-docx-edit` on old ones, so the package name is read from the checkout.
+Reads the package name from `crates/docx-edit/Cargo.toml` (typically `betteroffice-docx-edit`).
 
 `prepare(repo)` builds the `layout_chars` example once and returns a runner. The runner
 lays one .docx out with Word's own fonts (see fonts.py) and returns the engine's painted
